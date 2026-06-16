@@ -1,0 +1,22 @@
+// This file is copied into the generated .gowdk/site/gowdkapp package by
+// scripts/build.sh before `gowdk build` compiles the binary. It supplies the
+// two generated-app hooks GOWDK calls for guarded routes: the guard registry
+// (auth.required) and the auth provider (native role:/permission: RBAC).
+package gowdkapp
+
+import (
+	app "gowdk-flowboard/src/pages"
+
+	gowdkauth "github.com/cssbruno/gowdk/runtime/auth"
+	gowdkguard "github.com/cssbruno/gowdk/runtime/guard"
+)
+
+func GOWDKGuardRegistry() gowdkguard.Registry {
+	return gowdkguard.Registry{
+		"auth.required": app.RequireSession,
+	}
+}
+
+func GOWDKAuthProvider() gowdkauth.Provider {
+	return app.AuthProvider()
+}
