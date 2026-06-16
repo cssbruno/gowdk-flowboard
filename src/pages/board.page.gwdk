@@ -1,0 +1,65 @@
+package app
+
+import issues "gowdk-flowboard/src/issues"
+
+page board
+route "/board"
+guard auth.required, role:user
+css none
+
+act Logout POST "/logout"
+
+load {
+  => { count }
+}
+
+view {
+  <main class="min-h-screen bg-slate-950 px-6 py-8 text-slate-100">
+    <div class="mx-auto max-w-5xl">
+      <header class="flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-indigo-400">FlowBoard</p>
+          <h1 class="text-2xl font-bold">Board <span class="text-base font-normal text-slate-400">· {count} issues</span></h1>
+        </div>
+        <form g:post={Logout}>
+          <button class="rounded-lg border border-slate-700 px-3 py-1.5 text-sm text-slate-300 hover:bg-slate-800">Sign out</button>
+        </form>
+      </header>
+
+      <section class="mt-6 flex flex-wrap gap-4">
+        <form class="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 p-3"
+          method="post" action="/board/new" g:command="issues.CreateIssue">
+          <input name="Title" placeholder="New issue title" required
+            class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm outline-none focus:border-indigo-500" />
+          <select name="Status" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-sm">
+            <option value="todo">Todo</option>
+            <option value="backlog">Backlog</option>
+            <option value="in_progress">In Progress</option>
+            <option value="review">Review</option>
+            <option value="done">Done</option>
+          </select>
+          <button class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold hover:bg-indigo-500">Add issue</button>
+        </form>
+
+        <form class="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 p-3"
+          method="post" action="/board/move" g:command="issues.MoveIssue">
+          <input name="IssueID" placeholder="FB-1" required
+            class="w-24 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm outline-none focus:border-indigo-500" />
+          <select name="ToStatus" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-sm">
+            <option value="backlog">Backlog</option>
+            <option value="todo">Todo</option>
+            <option value="in_progress">In Progress</option>
+            <option value="review">Review</option>
+            <option value="done">Done</option>
+          </select>
+          <button class="rounded-lg border border-slate-600 px-3 py-1.5 text-sm font-semibold hover:bg-slate-800">Move</button>
+        </form>
+      </section>
+
+      <section id="board" g:query="issues.GetBoard"
+        class="mt-6 rounded-xl border border-slate-800 bg-slate-900 p-6 text-sm text-slate-400">
+        <p>Board read model is served as JSON at this route (Accept: application/json) and by the MCP server. The visual column render is blocked on cssbruno/GoWDK#461.</p>
+      </section>
+    </div>
+  </main>
+}

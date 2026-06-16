@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+/* Tailwind v4 auto-content-detection doesn't pick up GOWDK's .gwdk views, so
+   declare them explicitly. Classes used in page/component markup live here. */
+@source "./src/**/*.gwdk";

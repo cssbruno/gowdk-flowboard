@@ -1,0 +1,35 @@
+package app
+
+page login
+route "/"
+guard public
+css none
+
+act Login POST "/login"
+
+view {
+  <main class="min-h-screen flex items-center justify-center bg-slate-950 px-6 text-slate-100">
+    <section class="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-indigo-400">FlowBoard</p>
+      <h1 class="mt-1 text-2xl font-bold">Sign in</h1>
+      <p class="mt-1 text-sm text-slate-400">Demo: demo@example.com / demo-password</p>
+
+      <form class="mt-6 space-y-4" g:post={Login}>
+        <div class="space-y-1">
+          <label for="email" class="block text-sm text-slate-300">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" value="demo@example.com" required
+            class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm outline-none focus:border-indigo-500" />
+        </div>
+        <div class="space-y-1">
+          <label for="password" class="block text-sm text-slate-300">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required
+            class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm outline-none focus:border-indigo-500" />
+        </div>
+        <button type="submit"
+          class="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+          Sign in
+        </button>
+      </form>
+    </section>
+  </main>
+}
