@@ -1,0 +1,4 @@
+gowdk_cache/
+.gowdk/
+bin/
+.vscode/
